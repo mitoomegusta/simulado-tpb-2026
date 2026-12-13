@@ -413,7 +413,9 @@ dialog::backdrop{background:#15221888}dialog h2{margin-bottom:15px}dialog p{font
 [data-palette=obsidian] .calc-box{margin-top:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);overflow-x:auto;overflow-y:hidden;max-width:100%}
 /* Fórmulas longas no telemóvel: rolagem horizontal própria, nunca cortadas (SF-08) */
 [data-palette=obsidian] .calc-box math,[data-palette=obsidian] .calc-box .math-block,[data-palette=obsidian] .model-answer math{max-width:100%}
-[data-palette=obsidian] .glossary-def,[data-palette=obsidian] .casio-steps li,[data-palette=obsidian] .glossary-sym{min-width:0;overflow-x:auto;max-width:100%}
+[data-palette=obsidian] .glossary-def,[data-palette=obsidian] .glossary-sym{min-width:0;overflow-x:auto;max-width:100%}
+/* li sem overflow próprio: o marcador (list-style outside) fica fora da caixa do li e teria de ser cortado */
+[data-palette=obsidian] .casio-steps li{min-width:0;max-width:100%}
 [data-palette=obsidian] .calc-box>summary{display:flex;align-items:center;gap:8px;padding:10px 14px;font:650 13px/1.35 var(--sans);color:var(--ink-strong);background:var(--soft);cursor:pointer;list-style:none}
 [data-palette=obsidian] .calc-box>summary .calc-sum-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
 [data-palette=obsidian] .calc-box>summary::-webkit-details-marker{display:none}
