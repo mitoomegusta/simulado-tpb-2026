@@ -1161,9 +1161,10 @@ function renderQuiz(){
  const passage=q.texto&&D.textos[q.texto]?`<details class="passage" ${answered?'':'open'}><summary>Texto de apoio</summary><div>${renderRichBlocks(D.textos[q.texto])}</div></details>`:'';
  const image=q.img?`<button class="figure-button" data-action="figure" aria-label="Abrir figura em ecrã inteiro"><img src="${esc(q.img)}" alt="Figura da questão"></button>`:
   q.obs==='sem imagem'?'<p class="meta">Figura indisponível.</p>':'';
+ const contextParagraphs=(q.contexto??[]).filter(p=>p.trim()&&!/^(?:Q\s*)?\d+\s*[.):\u2013\u2014-]?$/i.test(p.trim()));
  const context=composed
-  ? ((q.contexto.length||passage||image)?`<details class="question-context" ${s.contextOpen!==false?'open':''}><summary><span class="expand-context">Mostrar contexto</span><span class="collapse-context">Recolher contexto</span></summary>
-     ${q.contexto.map(p=>hasRichBlock(p)?`<div class="context-copy">${renderRichBlocks(p)}</div>`:`<p class="context-copy">${fmtInline(p)}</p>`).join('')}${passage}${image}</details>`:'')
+  ? ((contextParagraphs.length||passage||image)?`<details class="question-context" ${s.contextOpen!==false?'open':''}><summary><span class="expand-context">Mostrar contexto</span><span class="collapse-context">Recolher contexto</span></summary>
+     ${contextParagraphs.map(p=>hasRichBlock(p)?`<div class="context-copy">${renderRichBlocks(p)}</div>`:`<p class="context-copy">${fmtInline(p)}</p>`).join('')}${passage}${image}</details>`:'')
   : `${passage}${hasRichBlock(q.enunciado)?`<div class="question-title">${renderRichBlocks(q.enunciado)}</div>`:`<p class="question-title">${fmtInline(q.enunciado)}</p>`}${image}`;
  const correctItems=!open?(multi?q.correta:[q.correta]).map(i=>vf||/^[A-Z]\)\s/.test(q.opcoes[i])?q.opcoes[i]:letter(i)+'. '+q.opcoes[i]):[];
  const avisoHtml=q.aviso?(hasRichBlock(q.aviso)?`<div class="aviso">⚠ ${renderRichBlocks(q.aviso)}</div>`:`<p class="aviso">⚠ ${fmtInline(q.aviso)}</p>`):'';
